@@ -1,0 +1,57 @@
+package selenium;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class MultiSelectDemo {
+    public static void main(String[] args) throws InterruptedException {
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://admirhodzic.github.io/multiselect-dropdown/demo.html");
+
+        // Locate dropdown
+        WebElement items = driver.findElements(By.xpath("//div[@class='multiselect-dropdown']")).get(1);
+         
+      //  WebElement firstDropdown = items.get(0);
+     //   firstDropdown.click();
+           
+        // Create Select object
+        Select multiSelect = new Select(items);
+        for(WebElement ele:multiSelect.getOptions()) {
+      	  
+      	  System.out.println(ele.getSize());
+        }
+
+        // ✅ Check if dropdown is multi-select
+       // if (multiSelect.isMultiple()) {
+            // Select multiple options
+//            multiSelect.selectByVisibleText("Alfa Romeo");
+//            multiSelect.selectByValue("Bugatti");
+//            multiSelect.selectByIndex(1); // selects JavaScript
+//
+//            Thread.sleep(2000);
+//
+//            // Get selected options
+//            System.out.println("Selected options:");
+//            for (WebElement option : multiSelect.getAllSelectedOptions()) {
+//                System.out.println(option.getText());
+//      //      }
+//
+//            // Get the first selected option
+//            System.out.println("First selected: " + multiSelect.getFirstSelectedOption().getText());
+//
+//            Thread.sleep(2000);
+//
+//            // Deselect options
+//            multiSelect.deselectByValue("python");
+//            multiSelect.deselectByVisibleText("Java");
+//            multiSelect.deselectAll(); // clear everything
+//        }
+
+        driver.quit();
+    }
+}

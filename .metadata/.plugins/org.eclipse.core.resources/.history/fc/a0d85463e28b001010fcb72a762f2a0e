@@ -1,0 +1,54 @@
+package selenium;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class ReadExcel {
+
+	public static void main(String[] args) throws IOException {
+		// TODO Auto-generated method stub
+
+		String FilePath = "C://Users//SREE//Downloads//download.xlsx";
+		FileInputStream fip = new FileInputStream(FilePath);
+
+		XSSFWorkbook workbook = new XSSFWorkbook(fip);
+		XSSFSheet sheet = workbook.getSheet("Sheet1");
+		int row = sheet.getPhysicalNumberOfRows();
+		int cols = sheet.getRow(0).getPhysicalNumberOfCells();
+
+		System.out.println("Rows - " + row);
+		System.out.println("Columns - " + cols);
+
+		for (int i = 0; i < row; i++) {
+
+			XSSFRow rows = sheet.getRow(i);
+			for (int j = 0; j < cols; j++) {
+
+				XSSFCell cell = rows.getCell(j);
+				System.out.println();
+				switch (cell.getCellType()) {
+
+				case STRING:
+					System.out.println(cell.getStringCellValue());
+					break;
+				case NUMERIC:
+					System.out.println(cell.getNumericCellValue());
+					break;
+				case BOOLEAN:
+					System.out.println(cell.getBooleanCellValue());
+					break;
+				}
+				System.out.println(cell.toString()+"\t");
+			}
+			System.out.println();
+
+		}
+           fip.close();
+	}
+
+}

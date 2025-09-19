@@ -1,0 +1,25 @@
+package selenium;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class ReadExcel {
+
+	public static void main(String[] args) throws IOException {
+		// TODO Auto-generated method stub
+
+		 String FilePath="C://Users//SREE//Downloads//download.xlsx";
+		 FileInputStream fip = new FileInputStream(FilePath);
+		 
+	        XSSFWorkbook workbook = new XSSFWorkbook(fip);
+	        XSSFSheet sheet = workbook.getSheet("Sheet1");
+	        int row= sheet.getPhysicalNumberOfRows();
+	       System.out.println(row);	        
+		 
+	}
+
+}

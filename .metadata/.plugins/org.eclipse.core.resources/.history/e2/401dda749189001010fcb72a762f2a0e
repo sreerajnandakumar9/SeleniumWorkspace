@@ -1,0 +1,33 @@
+package selenium;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class CheckMandatory {
+
+	public static void main(String[] args) {
+
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.opencart.com/index.php?route=account/register");
+
+		List<WebElement> labels = driver.findElements(By.xpath("//label[@class='control-label']"));
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+
+		for (WebElement ele : labels) {
+
+			String script = "return window.getComputedStyle(arguements[0],'::before').getPropertyValue('content')";
+
+			String fields =js.executeScript(script, ele).toString();
+			System.out.println(fields);
+		}
+		driver.quit();
+
+	}
+
+}

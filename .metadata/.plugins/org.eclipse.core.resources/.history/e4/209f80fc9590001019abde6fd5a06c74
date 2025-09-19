@@ -1,0 +1,38 @@
+package selenium;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WebTable {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		WebDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://practice.expandtesting.com/dynamic-table");
+		driver.manage().window().maximize();
+		
+		WebElement ele = driver.findElement(By.cssSelector(".table.table-striped"));
+		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("arguments[0].scrollIntoView(true);", ele);
+		
+		List<WebElement> li = driver.findElements(By.cssSelector(".table.table-striped tr"));
+		System.out.println(li.size());
+		
+		for(int row=0;row<li.size();row++) {
+			
+			WebElement NAME = driver.findElement(By.xpath("//table[@class='table table-striped']/tbody/tr["+row+"]//td[1]"));
+		}
+		
+		
+		driver.quit();
+
+	}
+
+}
